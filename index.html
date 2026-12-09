@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WWI Day 3 · Was declaring war justified?</title>
+<style>
+:root{color-scheme:light;--ink:#172e34;--muted:#465c61;--line:#cbd7d4;--paper:#fffefa;--wash:#edf3ef;--brand:#21564e;--warm:#f8edda}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:1.05rem/1.55 system-ui,sans-serif}a{color:#1d5555;text-underline-offset:.16em}button,input,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}button{border:1px solid #6d8b85;border-radius:.45rem;background:white;padding:.42rem .7rem;text-align:left}button:hover:not(:disabled){background:var(--wash)}button:disabled{opacity:.6;cursor:default}[hidden]{display:none!important}:focus-visible{outline:3px solid #a7581d;outline-offset:4px}
+.mast{background:#173a3b;color:#fffaf0;padding:1.65rem max(1rem,calc((100% - 71rem)/2));border-bottom:5px solid #cb9f63}.mast p{margin:0;color:#dce9df}.mast h1{letter-spacing:-.028em;margin:.12rem 0;font:700 clamp(2rem,5vw,3.65rem)/1.13 Georgia,serif}
+main{max-width:73rem;margin:1.25rem auto;padding:0 1rem 3rem}h2{margin-top:0;font:700 clamp(1.65rem,4vw,2.55rem)/1.2 Georgia,serif}h3{line-height:1.3;margin-top:.35rem}p{margin:.55em 0 .8em}label{display:block;font-weight:650}input:not([type=radio]),textarea{max-width:100%;border:1px solid #758f8a;border-radius:.4rem;padding:.45rem;background:#fff}textarea{width:100%;min-height:5rem;resize:vertical;display:block;margin:.35rem 0}
+#gate,.lesson-panel,.savebar{background:var(--paper);border:1px solid var(--line);border-radius:.65rem;padding:clamp(1rem,3vw,2rem)}#gate{max-width:38rem}.savebar{padding:.75rem 1rem;font-size:.93rem;display:grid;gap:.2rem;grid-template-columns:1fr auto}.savebar progress{width:100%;grid-column:1/-1;accent-color:var(--brand)}.save-status,.tools{display:flex;flex-wrap:wrap;gap:.35rem 1rem;grid-column:1/-1}.save-status,.frames,.small,figcaption{color:var(--muted);font-size:.92rem}.lesson-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:1rem 0}.lesson-tabs button[aria-current]{color:white;background:var(--brand);border-color:var(--brand)}.lesson-panel{display:flow-root}.continue{display:block;margin:1.2rem 0 0 auto;background:var(--brand);color:white;border-color:var(--brand)}.continue:hover:not(:disabled){background:#173a3b;color:white}
+figure{margin:.5rem 0 1rem}.hero-image{max-width:50rem}.image-button{border:0;padding:0;display:block;background:none}.image-button img{display:block;max-width:100%;height:auto;border-radius:.5rem}.portrait{float:right;width:min(31%,15rem);margin:0 0 1rem 1.25rem}article,.callout,blockquote{padding:.75rem 1rem;border-radius:.4rem}article{border:1px solid var(--line);margin:.7rem 0;padding:1rem}.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}.columns.two{grid-template-columns:repeat(2,minmax(0,1fr))}.callout{background:var(--wash);border-left:4px solid var(--brand);margin:.85rem 0}blockquote{background:var(--warm);border-left:4px solid #aa783c;margin:.65rem 0}.timeline{padding-left:1.5rem}.timeline li{margin:.65rem 0;padding-left:.35rem}.timeline strong{margin-right:.45rem}.choices{list-style:none;padding-left:0}.choices li{padding:.15rem 0}
+summary{font-weight:700;color:#1d5555}details{background:var(--wash);border:1px solid var(--line);padding:.6rem .8rem;border-radius:.4rem;margin:.7rem 0}.trade-table{border-collapse:collapse;margin:.75rem 0;font-size:.92rem}.trade-table :is(th,td){padding:.25rem .45rem;text-align:left;border-bottom:1px solid var(--line)}#trade-chart{max-width:35rem}#trade-chart svg{display:block;width:100%;font:15px system-ui}.trade-key{display:flex;flex-wrap:wrap;gap:1rem}
+fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;margin:.7rem 0}fieldset legend{padding:0 .3rem;font-weight:650}fieldset label{font-weight:400;padding:.3rem .2rem}input[type=radio]{accent-color:var(--brand)}.feedback{padding:.5rem .7rem;background:var(--wash)}.term{border-bottom:1px dotted currentColor;cursor:help}#definition-tip{position:fixed;z-index:20;font-size:.92rem;max-width:min(19rem,calc(100vw - 16px));background:#163837;color:white;padding:.45rem .6rem;border:1px solid #e2d8a7;border-radius:.35rem;pointer-events:none}dialog{max-width:min(95vw,65rem);max-height:94vh;border:1px solid var(--line);border-radius:.6rem;color:var(--ink)}dialog::backdrop{background:#102c2bd9}#large-image{max-width:100%;max-height:72vh;object-fit:contain}
+@media(max-width:720px){.columns,.columns.two,.savebar{grid-template-columns:1fr}.portrait{width:min(39%,12rem)}.lesson-panel{padding:.95rem}}
+</style>
+<script defer src="assets/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="mast"><p>U.S. History · World War I · Day 3</p><h1>Was declaring war justified?</h1></header>
+<main>
+<section id="gate">
+<h2>Open your assignment</h2><label for="alias">Student alias</label>
+<p>Use your class alias with at least two letters and two numbers. Keep using the same alias.</p>
+<input id="alias" maxlength="20" autocomplete="off" spellcheck="false"> <button id="begin" type="button">Start or resume</button>
+<p id="gateStatus" role="status"></p>
+</section>
+<div id="work" hidden>
+<div class="savebar"><strong id="student"></strong><span id="grade"></span><progress id="progress" max="100" aria-label="Assignment completion"></progress>
+<div class="tools"></div><div class="save-status"><span id="localStatus" role="status"></span><span id="cloudStatus" role="status"></span></div></div>
+<nav class="lesson-tabs" aria-label="Lesson sections">
+<button type="button" data-section="opening">Thinking Is Fun!</button><button type="button" data-section="perspectives" disabled>Perspectives</button><button type="button" data-section="timeline">Timeline</button><button type="button" data-section="donow">Do Now</button><button type="button" data-section="debrief">Day 2 debrief</button><button type="button" data-section="debate">Senate debate</button><button type="button" data-section="telegram">Telegram</button><button type="button" data-section="decision">Final vote</button><button type="button" data-section="speech">Home front</button><button type="button" data-section="closing">Closing check</button>
+</nav>
+
+<section id="opening" class="lesson-panel" hidden>
+<h2>Thinking Is Fun! · The Experience Machine</h2>
+<figure class="hero-image"><button type="button" class="image-button" data-image="assets/experience-machine.webp" data-caption="The Experience Machine, an illustration"><img src="assets/experience-machine.webp" alt="A person reaches toward a headset beside imagined scenes of friendship, writing, and mountain travel." width="1600" height="900"></button></figure>
+<p>A machine can give you a lifetime of experiences that feel completely real. Inside it, you could fall in love, write a great novel, or accomplish anything you want. Once you plug in, you stay for life. You’ll believe everything is really happening.</p>
+<div data-writing="experienceChoice"></div>
+<p id="opening-message" role="status"></p>
+<button class="continue" type="button" data-next="perspectives">Continue →</button>
+</section>
+<section id="perspectives" class="lesson-panel" hidden>
+<h2>Reveal Perspectives</h2>
+<figure class="portrait"><button type="button" class="image-button" data-image="assets/robert-nozick.webp" data-caption="Robert Nozick, The Libertarian Review, December 1977"><img src="assets/robert-nozick.webp" alt="Black-and-white portrait of philosopher Robert Nozick." width="720" height="900"></button><figcaption>Robert Nozick · <a href="https://commons.wikimedia.org/wiki/File:Robert_Nozick_1977_Libertarian_Review_cover_(4x5_cropped).jpg">The Libertarian Review, 1977</a> · Public domain</figcaption></figure>
+<p>Philosopher Robert Nozick introduced the Experience Machine in his 1974 book <a href="https://spot.colorado.edu/~heathwoo/readings/nozick.pdf">Anarchy, State, and Utopia</a>. He used it to test hedonism, the view that how well your life goes for you depends entirely on the pleasure and suffering you experience.</p>
+<h3>The experience itself matters</h3><p>If the joy, love, and satisfaction feel real every day, those experiences could be enough to make it a good life. Think about an AI companion. If a conversation helps someone feel less alone, that comfort can matter to them.</p>
+<h3>What happens beyond your experience matters too</h3><p>Nozick argued that people also care about what they actually do, who they become, and how they affect the world. A friendship involves another person with their own needs and choices. Part of its value can come from what you do for each other.</p>
+<p class="callout"><strong>Discuss.</strong> Would your answer change if someone outside the machine was counting on you? Why?</p>
+<button class="continue" type="button" data-next="timeline">Continue →</button>
+</section>
+<section id="timeline" class="lesson-panel" hidden>
+<h2>From neutrality to the Senate debate</h2>
+<ol class="timeline">
+<li><strong>1914</strong> War begins in Europe. The United States stays neutral.</li>
+<li><strong>May 1915</strong> A German submarine sinks the British passenger ship <em>Lusitania</em>. Americans are among those killed. The United States stays out of the war.</li>
+<li><strong>February 1917</strong> Germany resumes unrestricted submarine warfare, putting American ships and lives at risk.</li>
+<li><strong>March 1917</strong> The Zimmermann Telegram becomes public. Germany had proposed an alliance with Mexico if the United States entered the war.</li>
+<li><strong>April 2–4, 1917</strong> Wilson asks Congress to declare war on Germany. Senators debate the decision. This is where we pick up.</li>
+</ol>
+<p><a href="https://history.state.gov/milestones/1914-1920/wwi">Source · U.S. Department of State, Office of the Historian</a></p>
+<button class="continue" type="button" data-next="donow">Continue →</button>
+</section>
+<section id="donow" class="lesson-panel" hidden>
+<h2>Do Now · One senator’s evidence</h2>
+<p>On April 4, 1917, Wisconsin Senator Robert M. La Follette told the Senate he had received about 15,000 letters and telegrams from 44 states. He described what he found when he sorted those messages.</p>
+<blockquote>“9 out of 10 are an unqualified endorsement of my course in opposing war with Germany on the issue presented.”</blockquote>
+<p><a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1917-pt1-v55/pdf/GPO-CRECB-1917-pt1-v55-13.pdf">Source · Congressional Record, April 4, 1917</a></p>
+<p><strong>Work independently for three minutes.</strong> Write one brief note under each heading.</p>
+<div class="columns"><article><h3>Know</h3><div data-writing="know"></div></article><article><h3>Infer</h3><div data-writing="infer"></div></article><article><h3>Doesn’t Show</h3><div data-writing="limit"></div></article></div>
+<button type="button" id="reveal-donow" aria-controls="practice-donow" aria-expanded="false">Reveal question</button>
+<p id="donow-message" role="status"></p><div id="practice-donow" hidden></div>
+<button class="continue" type="button" data-next="debrief">Continue →</button>
+</section>
+<section id="debrief" class="lesson-panel" hidden>
+<h2>Day 2 debrief</h2>
+<article>
+<h3>What question is still open?</h3>
+<p>Wilson describes ships being sunk. Zimmermann expects submarine warfare to force Britain to make peace. Which question remains open after reading both sources?</p>
+<ul class="choices"><li><strong>C.</strong> Did Zimmermann discuss Germany’s plans to renew unrestricted submarine warfare?</li><li><strong>D.</strong> How much did attacks on shipping shape individual lawmakers’ votes for war?</li></ul>
+<details><summary>Reveal explanation</summary><p><strong>D.</strong> In the first class, five students chose C and five chose D. The telegram already answers C. To answer D, we’d need evidence from lawmakers, such as speeches, letters, or explanations of their votes.</p></details>
+</article>
+<article>
+<h3>How far does the evidence take us?</h3>
+<p>A student claims, “Congress entered the war mainly to protect trade with Britain.” Using the export graph, Wilson’s speech, and the Zimmermann Telegram, finish this sentence with a partner: <em>“The sources show ___, but we’d still need evidence to say ___.”</em></p>
+<div id="trade-chart"></div>
+<table class="trade-table"><caption>U.S. exports in millions of dollars</caption><thead><tr><th scope="col">Destination</th><th scope="col">1914</th><th scope="col">1915</th><th scope="col">1916</th></tr></thead><tbody><tr><th scope="row">Great Britain</th><td>594.3</td><td>911.8</td><td>1,526.7</td></tr><tr><th scope="row">Germany</th><td>344.8</td><td>28.9</td><td>0.3</td></tr></tbody></table>
+<details><summary>Reveal explanation</summary><p>The graph shows rising exports to Britain. Wilson’s speech and the telegram help explain the submarine dispute. To establish what mainly motivated Congress, we’d still need evidence from lawmakers. Only seven of 15 students chose that conclusion in the first class.</p></details>
+</article>
+<p class="callout">We’ve now read what one senator said. What can his words tell us about <em>his</em> position? What more would we need to judge Congress’s decision?</p>
+<button class="continue" type="button" data-next="debate">Continue →</button>
+</section>
+<section id="debate" class="lesson-panel" hidden>
+<h2>The Senate decision · April 4, 1917</h2>
+<p class="callout"><strong>Would you declare war on Germany now or give Germany a final chance to stop attacking American ships?</strong> With a partner, identify one detail from each speaker and ask who faces the greatest risk under each choice.</p>
+<article id="source-wilson"><h3>Wilson · Declare war now</h3>
+<p><strong>Source excerpt, April 2.</strong> Wilson said Germany intended to use submarines to “sink every vessel that sought to approach either the ports of Great Britain and Ireland or the western coasts of Europe”.</p>
+<p><strong>In context.</strong> Wilson said Germany had previously agreed to place limits on attacks. With Germany resuming unrestricted submarine warfare, he argued that Americans were at risk and asked Congress to declare war.</p>
+<p><a href="https://www.archives.gov/milestone-documents/address-to-congress-declaration-of-war-against-germany">Source · Wilson’s address to Congress</a></p>
+<div id="practice-wilson"></div></article>
+<article id="source-mccumber"><h3>McCumber · Give Germany a final chance</h3>
+<p><strong>Source excerpt, April 4.</strong> McCumber said Germany could “avoid war with us” by immediately ending attacks on American vessels and citizens.</p>
+<p><strong>In context.</strong> Senator Porter McCumber proposed warning Germany that another attack on American ships or citizens would bring war. He thought the United States could continue preparing during the delay.</p>
+<p><a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1917-pt1-v55/pdf/GPO-CRECB-1917-pt1-v55-13.pdf#page=25">Source · Congressional Record, April 4, 1917</a></p>
+<div id="practice-mccumber"></div></article>
+<article id="source-lafollette"><h3>La Follette · Who would pay?</h3>
+<p><strong>Source excerpt, April 4.</strong> La Follette said, “The poor, sir, who are the ones called upon to rot in the trenches, have no organized power”.</p>
+<p><strong>In context.</strong> La Follette argued that people with little political influence would do much of the fighting. He also warned that rising prices for basic goods would hit families already struggling to get by.</p>
+<p><a href="https://history.hanover.edu/courses/excerpts/336lafollette.html">Source · La Follette’s Senate speech</a></p></article>
+<h3>Cast a provisional vote</h3><p>Take turns making the best case for each choice. Then record your own vote and one reason.</p>
+<div data-writing="provisionalVote"></div>
+<button class="continue" type="button" data-next="telegram">Continue →</button>
+</section>
+<section id="telegram" class="lesson-panel" hidden>
+<h2>Reopen the decision · The Zimmermann Telegram</h2>
+<p>This message was already public by April 4. Reread it now and decide how much weight it deserves in your vote.</p>
+<article><h3>Arthur Zimmermann to Germany’s minister in Mexico, January 1917</h3>
+<blockquote>“We intend to begin on the first of February unrestricted submarine warfare.” Germany still hoped the United States would remain neutral.</blockquote>
+<p><strong>Rest of the proposal, paraphrased.</strong> If the United States entered the war, Germany would offer Mexico an alliance and financial support. Germany would also support Mexico in taking back Texas, New Mexico, and Arizona. Zimmermann expected submarine warfare to force Britain to make peace.</p>
+<p><a href="https://www.archives.gov/milestone-documents/zimmermann-telegram">Source · National Archives, Zimmermann Telegram</a></p>
+<div id="practice-telegram"></div></article>
+<p class="callout">Tell a partner whether the telegram changes your vote. What would you need to know to judge how likely the proposal was to happen?</p>
+<button class="continue" type="button" data-next="decision">Continue →</button>
+</section>
+<section id="decision" class="lesson-panel" hidden>
+<h2>Cast your final vote</h2>
+<p>It’s April 4, 1917. Make your decision using the information available then. Use one specific detail from each of two sources. Address one credible argument for the other choice and explain why you would still cast your vote.</p>
+<p><button type="button" data-section-jump="debate">Revisit the three speakers</button> <button type="button" data-section-jump="telegram">Revisit the telegram</button></p>
+<div data-writing="finalJudgment"></div>
+<details id="vote-reveal"><summary>Reveal the historical vote</summary>
+<p>On April 4, 1917, the Senate approved the resolution <strong>82–6</strong>. The House followed on April 6. La Follette voted against the declaration.</p>
+<p><a href="https://www.whitehousehistory.org/april-6-1917">Source · White House Historical Association</a></p>
+<p>What can the roll-call vote establish? What evidence would help explain why an individual senator voted yes?</p>
+</details>
+<button class="continue" type="button" data-next="speech">Continue →</button>
+</section>
+<section id="speech" class="lesson-panel" hidden>
+<h2>The home front · Speaking against a war</h2>
+<p>In October 1917, six months after the vote, La Follette defended the right to criticize the government during wartime.</p>
+<div class="columns two">
+<article><h3>First Amendment · excerpt</h3><blockquote>“Congress shall make no law … abridging the freedom of speech, or of the press”.</blockquote><p><a href="https://www.archives.gov/founding-docs/bill-of-rights-transcript">Source · National Archives</a></p></article>
+<article><h3>La Follette · October 6, 1917</h3><blockquote>“More than all, the citizen and his representative in Congress in time of war must maintain his right of free speech.”</blockquote><p><a href="https://www.senate.gov/artandhistory/history/resources/pdf/FreeSpeechWartime.pdf">Source · U.S. Senate, Free Speech in Wartime</a></p></article>
+</div>
+<p class="callout">Should Americans have the same right to criticize a war after Congress has declared it? Point to one phrase from either source that informs your answer.</p>
+<button class="continue" type="button" data-next="closing">Continue →</button>
+</section>
+<section id="closing" class="lesson-panel" hidden>
+<h2>Closing check · Four questions</h2>
+<p>Submit each answer once. Your score and explanations appear after you submit all four.</p>
+<div id="quiz"></div><p id="quiz-status" role="status"></p><div id="quiz-feedback"></div><div class="tools"></div>
+</section>
+</div>
+</main>
+<dialog id="image-viewer" aria-labelledby="image-caption"><button type="button" id="close-image">Close image</button><figure><img id="large-image" alt=""><figcaption id="image-caption"></figcaption></figure></dialog>
+<script>
+const CLOUD_URL='https://script.google.com/macros/s/AKfycbyI8VKcF0g2geVxTMcp3EoAcVsljpK3K3SopVZLC3iNdNrbEe9jlhS7Ztac635OsQnYnA/exec';
+const LESSON='wwi_day3_senate_decision_1917';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const terms={
+ 'accomplish':'Complete or achieve something.', 'permanently':'For the rest of your life.', 'perspective':'A way of seeing or thinking about something.',
+ 'philosopher':'Someone who studies big questions about life, knowledge, or right and wrong.', 'hedonism':'The view discussed here that pleasure and suffering determine how well life goes for you.',
+ 'AI companion':'A computer program designed to communicate with someone like a companion.', 'satisfaction':'A feeling that something was worthwhile or went well.',
+ 'neutrality':'The decision to stay out of a war between other countries.', 'neutral':'Staying out of a war between other countries.',
+ 'submarine':'A ship that can travel and operate underwater.', 'unrestricted submarine warfare':'A policy of attacking ships in designated waters without the earlier limits, such as giving warning.',
+ 'allied ports':'Harbors used by countries fighting against Germany.', 'vessel':'A ship or boat.', 'telegram':'A message sent over a distance using a telegraph.',
+ 'resume':'Start again after stopping.', 'resumes':'Starts again after stopping.', 'renew':'Start again after stopping.', 'resumed':'Started again after stopping.',
+ 'alliance':'An agreement to support one another.', 'financial support':'Help in the form of money or credit.', 'declare war':'Make a formal decision to begin war.',
+ 'senate':'One of the two lawmaking bodies in the U.S. Congress.', 'congress':'The U.S. lawmaking body, made up of the House and Senate.',
+ 'senator':'An elected member of the Senate.', 'debate':'A discussion in which people present different positions.',
+ 'unqualified endorsement':'Full support, without conditions.', 'my course':'The position I took.', 'opposing':'Disagreeing with or acting against.',
+ 'position':'A view or choice someone supports.', 'infer':'Use clues in a source to work out an idea that the source suggests.', 'excerpt':'A short part of a longer text.',
+ 'lawmakers':'People elected to make laws.', 'individual':'One person considered separately.', 'exports':'Goods sold to buyers in another country.',
+ 'mainly motivated':'Was the most important reason for someone’s decision.', 'establish':'Show that a claim is supported by evidence.',
+ 'dispute':'A serious disagreement.', 'assaults':'Attacks.', 'ceases':'Stops.', 'unlawful':'Against the law.',
+ 'provisional vote':'An early choice that you can change after considering more evidence.', 'trenches':'Long, narrow ditches that protected soldiers.',
+ 'political influence':'The ability to affect decisions made by government.', 'dissent':'Public disagreement with a decision or policy.',
+ 'wartime':'While a country is at war.', 'home front':'What happens in a country at war away from the battlefield.',
+ 'abridging':'Reducing or limiting.', 'press':'People and organizations that publish news.', 'first amendment':'The part of the U.S. Constitution that protects freedoms including speech and the press.',
+ 'roll-call vote':'A record of how individual lawmakers voted.', 'resolution':'A formal proposal on which lawmakers vote.',
+ 'credible':'Believable and worth taking seriously.', 'judgment':'A decision reached after weighing the evidence.',
+ 'implication':'What an idea or action may mean or lead to.', 'proposed':'Suggested a plan.', 'proposal':'A suggested plan.',
+ 'paraphrased':'Restated in different words while keeping the main meaning.', 'endeavor':'Try hard.', 'evidence':'Details from a source that help support or test a claim.'
+};
+const re=new RegExp('\\b('+Object.keys(terms).sort((a,b)=>b.length-a.length).join('|')+')\\b','gi');
+function gloss(s){
+ return s.split(re).map((piece,i)=>i%2
+  ? '<span class="term" tabindex="0" data-definition="'+esc(terms[piece.toLowerCase()])+'">'+esc(piece)+'</span>'
+  : esc(piece)).join('');
+}
+for(const root of document.querySelectorAll('.lesson-panel p, .lesson-panel li, .lesson-panel figcaption, .lesson-panel blockquote, .lesson-panel h2, .lesson-panel h3')){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ for(const node of nodes){
+  if(node.parentElement.closest('.term'))continue;
+  const template=document.createElement('template');
+  template.innerHTML=gloss(node.textContent);
+  node.replaceWith(template.content);
+ }
+}
+const definitionTip=document.createElement('div');
+definitionTip.id='definition-tip';
+definitionTip.setAttribute('role','tooltip');
+definitionTip.hidden=true;
+document.body.append(definitionTip);
+let activeTerm;
+function hideDefinition(){
+ if(activeTerm)activeTerm.removeAttribute('aria-describedby');
+ activeTerm=null;
+ definitionTip.hidden=true;
+}
+function showDefinition(term){
+ if(!term)return;
+ hideDefinition();
+ activeTerm=term;
+ term.setAttribute('aria-describedby',definitionTip.id);
+ definitionTip.textContent=term.dataset.definition;
+ definitionTip.hidden=false;
+ const rect=term.getBoundingClientRect();
+ const left=Math.max(8,Math.min(rect.left,window.innerWidth-definitionTip.offsetWidth-8));
+ const above=rect.top-definitionTip.offsetHeight-7;
+ definitionTip.style.left=left+'px';
+ definitionTip.style.top=(above>=8?above:rect.bottom+7)+'px';
+}
+document.addEventListener('pointerover',e=>{
+ if(e.pointerType==='mouse')showDefinition(e.target.closest('.term'));
+});
+document.addEventListener('pointerout',e=>{
+ if(e.pointerType==='mouse'&&e.target.closest('.term')===activeTerm&&document.activeElement!==activeTerm)hideDefinition();
+});
+document.addEventListener('focusin',e=>showDefinition(e.target.closest('.term')));
+document.addEventListener('focusout',e=>{if(e.target===activeTerm)hideDefinition();});
+document.addEventListener('click',e=>{const term=e.target.closest('.term');if(term)showDefinition(term);else hideDefinition();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeTerm)hideDefinition();});
+window.addEventListener('scroll',hideDefinition,{capture:true,passive:true});
+window.addEventListener('resize',hideDefinition);
+const tradeSeries=[
+ {name:'Great Britain',values:[594.3,911.8,1526.7],color:'#285a60',dash:''},
+ {name:'Germany',values:[344.8,28.9,0.3],color:'#98452b',dash:'8 5'}
+];
+const chartX=[114,300,486];
+const chartY=value=>250-value*215/1600;
+$('trade-chart').innerHTML='<svg role="img" aria-labelledby="tradeTitle tradeDesc" viewBox="0 0 555 305"><title id="tradeTitle">U.S. exports, 1914–1916</title><desc id="tradeDesc">Exports to Great Britain climb while exports to Germany fall nearly to zero. Exact amounts are in the table below.</desc><text x="19" y="20">Millions of U.S. dollars</text>'+
+ [0,400,800,1200,1600].map(value=>'<path d="M78 '+chartY(value)+'H520" stroke="#c6d4d2"/><text x="68" y="'+(chartY(value)+5)+'" text-anchor="end">'+value.toLocaleString('en-US')+'</text>').join('')+
+ chartX.map((x,i)=>'<text x="'+x+'" y="280" text-anchor="middle">'+(1914+i)+'</text>').join('')+
+ tradeSeries.map(({values,color,dash})=>'<polyline fill="none" stroke="'+color+'" stroke-width="4" stroke-dasharray="'+dash+'" points="'+values.map((v,i)=>chartX[i]+','+chartY(v)).join(' ')+'"/>'+values.map((v,i)=>'<circle cx="'+chartX[i]+'" cy="'+chartY(v)+'" r="5" fill="'+color+'"/>').join('')).join('')+
+ '</svg><div class="trade-key"><span>━ Great Britain</span><span>┄ Germany</span></div>';
+const writings={
+ experienceChoice:['Would you plug in permanently? What, if anything, would you be giving up?','I would ___ because a good life needs ___.','I’d gain ___ inside the machine. I might give up ___. I care more about ___ because ___.'],
+ know:['What can you know from La Follette’s words?','La Follette reports ___.','The words “___” directly show that La Follette said ___.'],
+ infer:['What can you infer from this excerpt?','I infer ___ because the excerpt says ___.','His choice to mention ___ suggests he wanted senators to think ___.'],
+ limit:['What does this excerpt leave open?','This excerpt leaves open whether ___.','To check whether ___, I would need to see ___.'],
+ provisionalVote:['What is your provisional vote? Give one reason.','I would vote to ___ because ___.','Given the risk of ___, my first vote would be to ___ because ___.'],
+ finalJudgment:['How would you vote? Defend your judgment with two sources and respond to the other side.','I would vote to ___. In ___, we learn ___. In ___, we learn ___. A reason for the other choice is ___. I would still vote this way because ___.','I give the greatest weight to ___ because ___. The detail from ___ shows ___, while ___ adds ___. Even though a senator could argue ___, I would vote ___ because ___.']
+};
+const quiz=[
+ {id:'wwi3_donow_1',skill:'Corroboration and limits',key:'B',prompt:'Which conclusion is best supported by La Follette’s account of the messages he received?',
+ options:{A:'Most senators agreed with him about entering the war.',B:'He reported that most messages supported his opposition to war.',C:'Most Americans agreed with him about entering the war.',D:'He received most of the messages from Wisconsin.'},feedback:'The excerpt tells us what La Follette reported about people who wrote to him. It leaves national opinion and the views of other senators open.'},
+ {id:'wwi3_practice_2',skill:'Evidence selection',key:'D',prompt:'Which detail from Wilson’s speech best supports the claim that the danger to shipping had increased by April 1917?',
+ options:{A:'Wilson asked Congress to make the decision about war.',B:'Germany had previously promised limits on attacks.',C:'Wilson described democracy as a reason to fight.',D:'Germany resumed attacks on ships approaching Allied ports.'},feedback:'Resumed attacks show how the danger ships faced had changed.'},
+ {id:'wwi3_practice_3',skill:'Causation and perspective',key:'A',prompt:'What risk was McCumber willing to accept by giving Germany a final chance to stop?',
+ options:{A:'Further attacks might occur while the U.S. waited.',B:'The U.S. declaration would take effect before Germany could reply.',C:'U.S. preparations would have to stop during the delay.',D:'Germany would decide how the Senate voted.'},feedback:'McCumber thought a short delay could avert war. Another attack was a possible cost of waiting.'},
+ {id:'wwi3_practice_4',skill:'Corroboration and limits',key:'C',prompt:'Which question would require another source after reading the telegram?',
+ options:{A:'Which country did Germany want as a partner?',B:'What did Germany offer that country?',C:'How did Mexico’s leaders respond to the proposal?',D:'Under what condition did Germany propose the alliance?'},feedback:'The telegram records Germany’s proposal. Evidence from Mexican leaders could help establish their response.'},
+ {id:'wwi3_close_1',skill:'Causation and perspective',key:'C',prompt:'What best explains the difference between Wilson’s and McCumber’s recommendations?',
+ options:{A:'They disagreed about whether American shipping mattered.',B:'They disagreed about who had ordered the submarine attacks.',C:'They disagreed about whether a final warning was worth the delay.',D:'They disagreed about whether Germany had resumed submarine warfare.'},feedback:'Both took the attacks seriously. They weighed the risks of waiting differently.'},
+ {id:'wwi3_close_2',skill:'Evidence selection',key:'A',prompt:'Which detail from La Follette’s speech most directly supports the claim that working families would bear financial costs if the U.S. entered the war?',
+ options:{A:'He warned that families could pay more for necessities.',B:'He said messages had arrived from 44 states.',C:'He questioned whether Britain respected U.S. rights at sea.',D:'He argued senators should vote according to their convictions.'},feedback:'His warning about prices identifies a specific cost for families and shows what he predicted.'},
+ {id:'wwi3_close_3',skill:'Corroboration and limits',key:'D',prompt:'The roll call shows that a particular senator voted yes. Which source would best help explain what mattered most to that senator?',
+ options:{A:'A wartime graph of U.S. exports to Britain.',B:'A copy of Germany’s submarine policy announcement.',C:'A newspaper headline announcing the Senate vote.',D:'A letter in which that senator explains the vote.'},feedback:'The roll call establishes the senator’s choice. The letter could reveal the reason the senator gave for it.'},
+ {id:'wwi3_close_4',skill:'Inference and interpretation',key:'B',prompt:'Read the First Amendment alongside La Follette’s October speech defending wartime dissent. Which question connects the two sources most directly?',
+ options:{A:'Should Congress or the president decide when to enter war?',B:'How much freedom should people have to criticize a war during it?',C:'How much should families pay to support the war effort?',D:'Should senators follow voters’ views when deciding whether to enter war?'},feedback:'The First Amendment protects freedom of speech. La Follette raises the question of how that freedom applies during wartime.'}
+];
+const practice=quiz.slice(0,4), closing=quiz.slice(4);
+const fields=[...Object.keys(writings),...quiz.map(q=>q.id)];
+function response(id){
+ const [prompt,first,second]=writings[id];
+ return '<label for="answer-'+id+'">'+gloss(prompt)+'</label><textarea id="answer-'+id+'" maxlength="2400" data-field="'+id+'" aria-describedby="frames-'+id+'" rows="3"></textarea>'+
+ '<p class="frames" id="frames-'+id+'">'+esc(first)+'<br>'+esc(second)+'</p>';
+}
+for(const mount of document.querySelectorAll('[data-writing]'))mount.innerHTML=response(mount.dataset.writing);
+function orderedOptions(q){
+ const choices=['A','B','C','D'];
+ let value=Number(hash({lesson:LESSON,alias,fields:{item:q.id}}));
+ for(let i=choices.length-1;i>0;i--){
+  const j=value%(i+1);
+  [choices[i],choices[j]]=[choices[j],choices[i]];
+  value=Math.floor(value/(i+1));
+ }
+ return choices;
+}
+function renderItem(q){
+ const options=orderedOptions(q).map(k=>'<label><input type="radio" name="'+q.id+'" data-field="'+q.id+'" value="'+k+'"> '+gloss(q.options[k])+'</label>').join('');
+ return '<fieldset id="group-'+q.id+'"><legend>'+gloss(q.prompt)+'</legend>'+options+'</fieldset>'+
+ '<button type="button" id="submit-'+q.id+'">Submit Answer</button><p id="feedback-'+q.id+'" role="status"></p>';
+}
+function renderQuiz(){
+ ['practice-donow','practice-wilson','practice-mccumber','practice-telegram'].forEach((mount,i)=>{
+  $(mount).innerHTML=renderItem(practice[i]);
+ });
+ $('quiz').innerHTML=closing.map(q=>'<article>'+renderItem(q)+'</article>').join('');
+ for(const q of quiz)$('submit-'+q.id).onclick=()=>{
+  if(state.fields[q.id+'_submitted'])return;
+  if(!state.fields[q.id]){$('feedback-'+q.id).textContent='Choose an answer first.';return}
+  const time=new Date().toISOString();
+  state.fields[q.id+'_submitted']=time;
+  if(closing.includes(q)&&closing.every(item=>state.fields[item.id+'_submitted']))state.fields.quizSubmitted=time;
+  persist();quizDisplay();
+ };
+}
+let alias='',state=null,meta=null,ready=false,blocked=false,busy=false,timer;
+function complete(){
+ const n=fields.filter(id=>Object.hasOwn(writings,id)
+  ? hasWriting(id) : Boolean(state.fields[id+'_submitted'])).length,p=Math.round(100*n/fields.length);
+ $('progress').value=p;return $('grade').textContent='Completion grade: '+p+'% ('+n+' of '+fields.length+' required responses completed)';
+}
+function quizDisplay(){
+ for(const q of practice){
+  const locked=Boolean(state.fields[q.id+'_submitted']);
+  $('group-'+q.id).disabled=locked;
+  $('submit-'+q.id).disabled=locked;
+  $('feedback-'+q.id).textContent=locked?(state.fields[q.id]===q.key?'Correct. ':'Review. ')+q.feedback:'';
+ }
+ const submitted=Boolean(state.fields.quizSubmitted);
+ for(const q of closing){
+  const locked=submitted||Boolean(state.fields[q.id+'_submitted']);
+  $('group-'+q.id).disabled=locked;
+  $('submit-'+q.id).disabled=locked;
+  if(locked)$('feedback-'+q.id).textContent=submitted?'Included in the closing submission.':'Answer submitted on this device. Finish the remaining closing questions to record the set.';
+ }
+ if(!submitted)return;
+ const correct=closing.filter(q=>state.fields[q.id]===q.key).length;
+ $('quiz-status').textContent='Closing score: '+correct+' of '+closing.length+'.';
+ $('quiz-feedback').innerHTML=closing.map((q,i)=>'<p class="feedback"><strong>'+ (i+1)+'. '+(state.fields[q.id]===q.key?'Correct':'Review')+' · '+esc(q.skill)+'</strong><br>'+esc(q.feedback)+'</p>').join('');
+}
+function persist(){local();complete();if(CLOUD_URL)schedule()}
+const key=()=>LESSON+'_'+alias;
+const canonical=s=>JSON.stringify({lesson:s.lesson,alias:s.alias,fields:s.fields});
+function hash(s){let h=2166136261;const t=canonical(s);for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return String(h>>>0)}
+function local(){
+ try{localStorage.setItem(key(),JSON.stringify({state,meta}));$('localStatus').textContent='Saved on this device';return true}
+ catch{$('localStatus').textContent='Device save unavailable. Download a PDF to keep a copy.';return false}
+}
+function jsonp(){
+ return new Promise((resolve,reject)=>{
+ const script=document.createElement('script'), cb='wwi'+Math.random().toString(36).slice(2);
+ const timeout=setTimeout(()=>done(new Error('Cloud request timed out')),9000);
+ function done(err,data){clearTimeout(timeout);delete window[cb];script.remove();err?reject(err):resolve(data)}
+ window[cb]=r=>r.ok?done(null,r):done(new Error(r.error||'Cloud load failed'));
+ script.onerror=()=>done(new Error('Cannot reach cloud'));
+ script.src=CLOUD_URL+'?'+new URLSearchParams({action:'load',lesson:LESSON,alias,callback:cb,_:Date.now()});
+ document.head.append(script);
+ });
+}
+const status=s=>$('cloudStatus').textContent=s;
+function conflicts(){blocked=true;status('Conflict — device work preserved and cloud copy protected. Download your PDF and tell your teacher.')}
+function matches(remote,snapshot){return remote.found && remote.checksum===hash(snapshot) && canonical(remote.payload)===canonical(snapshot)}
+function schedule(ms=1300){clearTimeout(timer);if(!blocked)timer=setTimeout(push,ms)}
+async function push(){
+ if(!CLOUD_URL||busy||blocked||!state)return;
+ busy=true;
+ try{
+  status('Saving to cloud…');
+  if(!ready){
+   const r=await jsonp();
+   if(!r.found&&meta.revision>0){conflicts();return}
+   if(r.found&&!matches(r,state)&&!(meta.pending&&matches(r,meta.pending.snapshot))&&!(r.serverRevision===meta.revision&&r.checksum===meta.verified)){conflicts();return}
+   if(r.found&&(matches(r,state)||(meta.pending&&matches(r,meta.pending.snapshot)))){meta.revision=r.serverRevision;meta.verified=r.checksum;meta.pending=null;local()}
+   ready=true;
+  }
+  if(!meta.pending&&meta.verified===hash(state)){status('Cloud verified');return}
+  const pending=meta.pending||(meta.pending={snapshot:JSON.parse(canonical(state)),base:meta.revision,id:'wwi-'+Date.now()+'-'+Math.random().toString(36).slice(2)});
+  local();
+  const checksum=hash(pending.snapshot);
+  await fetch(CLOUD_URL,{method:'POST',mode:'no-cors',redirect:'follow',signal:AbortSignal.timeout(14000),headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'save',alias,baseRevision:pending.base,payload:pending.snapshot,checksum,requestId:pending.id})});
+  const r=await jsonp();
+  if(matches(r,pending.snapshot)){
+   meta.revision=r.serverRevision;meta.verified=checksum;meta.pending=null;local();
+   status(hash(state)===checksum?'Cloud verified':'Saved on this device · newer edits pending');
+  }else if(r.serverRevision>pending.base){conflicts()}
+  else throw new Error('Save not verified');
+ }catch{status('Cloud unavailable — keep this device copy or download a PDF. Retrying automatically.')}
+ finally{busy=false;if(!blocked&&(meta.pending||meta.verified!==hash(state)))schedule(meta.pending||!ready?15000:1300)}
+}
+const sectionTabs=Array.from(document.querySelectorAll('.lesson-tabs [data-section]'));
+function showSection(id, moveFocus){
+ if(id==='perspectives'&&!hasWriting('experienceChoice'))return;
+ if(id==='debrief'&&!state?.fields.wwi3_donow_1_submitted)id='donow';
+ if(!sectionTabs.some(tab=>tab.dataset.section===id))return;
+ for(const tab of sectionTabs){
+  const active=tab.dataset.section===id;
+  if(active)tab.setAttribute('aria-current','step');
+  else tab.removeAttribute('aria-current');
+  $(tab.dataset.section).hidden=!active;
+ }
+ if(moveFocus){
+  const heading=$(id).querySelector('h2');
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  document.querySelector('.lesson-tabs').scrollIntoView({block:'start'});
+ }
+}
+function hasWriting(id){return Boolean(String(state?.fields[id]||'').trim())}
+function syncReveals(){
+ const hasChoice=hasWriting('experienceChoice');
+ $('opening-message').textContent=hasChoice?'':$('opening-message').textContent;
+ document.querySelector('[data-section="perspectives"]').disabled=!hasChoice;
+ if(state.fields.wwi3_donow_1_submitted)setDonowVisible();
+}
+function setDonowVisible(){
+ $('practice-donow').hidden=false;
+ $('reveal-donow').hidden=true;
+ $('reveal-donow').setAttribute('aria-expanded','true');
+}
+$('reveal-donow').onclick=()=>{
+ if(!['know','infer','limit'].every(hasWriting)){
+  $('donow-message').textContent='Finish a brief note under all three headings before revealing the question.';
+  $('answer-'+['know','infer','limit'].find(id=>!hasWriting(id))).focus();
+  return;
+ }
+ $('donow-message').textContent='';
+ setDonowVisible();
+ $('group-wwi3_donow_1').querySelector('input').focus();
+};
+for(const tab of sectionTabs)tab.onclick=()=>showSection(tab.dataset.section,true);
+for(const button of document.querySelectorAll('[data-section-jump]'))button.onclick=()=>showSection(button.dataset.sectionJump,true);
+for(const button of document.querySelectorAll('[data-next]'))button.onclick=()=>{
+ const section=button.closest('.lesson-panel');
+ if(section.id==='opening'&&!hasWriting('experienceChoice')){
+  $('opening-message').textContent='Write your choice and one reason before continuing.';
+  $('answer-experienceChoice').focus();
+  return;
+ }
+ if(section.id==='donow'&&!state.fields.wwi3_donow_1_submitted){
+  $('donow-message').textContent='Reveal and submit the Do Now question before continuing to the debrief.';
+  ($( 'practice-donow').hidden?$('reveal-donow'):$('group-wwi3_donow_1').querySelector('input')).focus();
+  return;
+ }
+ showSection(button.dataset.next,true);
+};
+$('vote-reveal').querySelector('summary').onclick=e=>{
+ if(hasWriting('finalJudgment')||$('vote-reveal').open)return;
+ e.preventDefault();
+ $('answer-finalJudgment').focus();
+ $('answer-finalJudgment').placeholder='Write your final judgment before opening the vote result.';
+};
+const viewer=$('image-viewer');
+let imageOpener;
+for(const button of document.querySelectorAll('[data-image]'))button.onclick=()=>{
+ imageOpener=button;
+ $('large-image').src=button.dataset.image;
+ $('large-image').alt=button.querySelector('img').alt;
+ $('image-caption').textContent=button.dataset.caption;
+ viewer.showModal();
+};
+$('close-image').onclick=()=>viewer.close();
+viewer.addEventListener('close',()=>imageOpener?.focus());
+async function begin(){
+ alias=$('alias').value.trim().toUpperCase();
+ if(!/^(?=(?:.*[A-Z]){2})(?=(?:.*[0-9]){2})[A-Z0-9]{4,20}$/.test(alias)){$('gateStatus').textContent='Use 2 or more letters and 2 or more numbers.';return}
+ $('begin').disabled=true;$('alias').disabled=true;$('gateStatus').textContent='Checking saved work…';
+ let prior;try{prior=JSON.parse(localStorage.getItem(key()))}catch{}
+ state=prior?.state||{lesson:LESSON,alias,fields:{}};
+ meta=prior?.meta||{revision:0,verified:'',pending:null};
+ if(CLOUD_URL)try{
+  const r=await jsonp();ready=true;
+  if(r.found){
+   if(!prior||matches(r,state)){state=prior?state:r.payload;meta={revision:r.serverRevision,verified:r.checksum,pending:null}}
+   else if(meta.pending&&matches(r,meta.pending.snapshot)){meta={revision:r.serverRevision,verified:r.checksum,pending:null}}
+   else if(!(r.serverRevision===meta.revision&&r.checksum===meta.verified)) conflicts();
+  }else if(meta.revision>0) conflicts();
+  if(!blocked)status(meta.verified===hash(state)?'Cloud verified':'Cloud ready');
+ }catch{status('Cloud unavailable — working from this device.');}
+ else status('Review build · work saves on this device.');
+ $('student').textContent='Student alias: '+alias;
+ renderQuiz();
+ document.querySelectorAll('textarea[data-field]').forEach(el=>{el.value=state.fields[el.dataset.field]||''});
+ document.querySelectorAll('input[type=radio][data-field]').forEach(el=>{el.checked=state.fields[el.dataset.field]===el.value});
+ syncReveals();
+ quizDisplay();complete();local();$('gate').hidden=true;$('work').hidden=false;
+ showSection('opening',true);
+ if(CLOUD_URL&&prior&&!blocked&&hash(state)!==meta.verified)schedule();
+}
+
+$('begin').onclick=begin;
+$('alias').onkeydown=e=>{if(e.key==='Enter'&&!$('begin').disabled)begin()};
+document.addEventListener('input',e=>{
+ const id=e.target.dataset.field;
+ if(!id||!state||state.fields[id+'_submitted']||(state.fields.quizSubmitted&&closing.some(q=>q.id===id)))return;
+ state.fields[id]=e.target.value;
+ if(id==='experienceChoice')syncReveals();
+ persist();
+});
+window.addEventListener('online',()=>{if(state&&CLOUD_URL)schedule(0)});
+const references='Sources: U.S. Department of State, U.S. Entry into World War I; Congressional Record, April 4, 1917 (McCumber and La Follette); National Archives (Wilson address, Zimmermann Telegram, and the Bill of Rights); U.S. Senate, La Follette, Free Speech in Wartime; Day 2 U.S. export data (New York State Regents); Robert Nozick, Anarchy, State, and Utopia (1974); portrait from The Libertarian Review (December 1977, public domain); Experience Machine illustration generated for this lesson.';
+function exportRows(){
+ const rows=Object.entries(writings).map(([id,[prompt]])=>[prompt,state.fields[id]||'(blank)']);
+ for(const [index,q] of quiz.entries()){
+  const response=q.options[state.fields[q.id]];
+  rows.push([(index+1)+'. '+q.prompt,response?(state.fields[q.id+'_submitted']?'':'Selected, not submitted: ')+response:'(blank)']);
+ }
+ rows.push(['Four-question closing check',state.fields.quizSubmitted?'Submitted':'Not yet submitted']);
+ return rows;
+}
+const pdfReminder=document.createElement('dialog');
+pdfReminder.setAttribute('aria-labelledby','pdf-reminder-title');
+pdfReminder.style.width='min(90vw, 36rem)';
+document.body.append(pdfReminder);
+function checkQuizBeforePdf(download, opener){
+ if(!state)return;
+ const missing=new Map();
+ for(const q of quiz){
+  const isPractice=practice.includes(q);
+  const submitted=Boolean(state.fields[q.id+'_submitted']||(!isPractice&&state.fields.quizSubmitted));
+  if(submitted)continue;
+  const sectionId=$('group-'+q.id).closest('.lesson-panel').id;
+  if(!missing.has(sectionId))missing.set(sectionId,[]);
+  missing.get(sectionId).push(q);
+ }
+ if(!missing.size){download();return;}
+ const heading=document.createElement('h2');
+ heading.id='pdf-reminder-title';
+ heading.textContent='Quiz answers still to submit';
+ const message=document.createElement('p');
+ const count=Array.from(missing.values()).reduce((total,questions)=>total+questions.length,0);
+ message.textContent=(quiz.length-count)+' of '+quiz.length+' quiz answers submitted. Choose a tab below to finish.';
+ const list=document.createElement('ul');
+ for(const [id,questions] of missing){
+  const item=document.createElement('li');
+  const jump=document.createElement('button');
+  jump.type='button';
+  const tab=sectionTabs.find(tab=>tab.dataset.section===id);
+  jump.textContent=tab.textContent+' · '+questions.length+' to submit';
+  jump.onclick=()=>{
+   pdfReminder.close();
+   showSection(id,true);
+   $('group-'+questions[0].id).querySelector('input').focus();
+  };
+  item.append(jump);
+  list.append(item);
+ }
+ const proceed=document.createElement('button');
+ proceed.type='button';
+ proceed.textContent='Download partial PDF';
+ proceed.onclick=()=>{pdfReminder.close();download();};
+ const cancel=document.createElement('button');
+ cancel.type='button';
+ cancel.textContent='Cancel';
+ cancel.onclick=()=>{pdfReminder.close();opener.focus();};
+ pdfReminder.replaceChildren(heading,message,list,cancel,proceed);
+ pdfReminder.showModal();
+}
+function assignmentPdf(){
+ local();
+ if(!window.jspdf){alert('Assignment PDF unavailable. Use Emergency PDF.');return}
+ const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});let y=19;
+ function write(s,size=11,bold=false){
+  doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);
+  for(const paragraph of String(s).split(/\r?\n/))for(const line of doc.splitTextToSize(paragraph||' ',178)){
+   if(y>278){doc.addPage();y=18}
+   doc.text(line,16,y);y+=size*.48;
+  }
+ }
+ write('WWI Day 3 · Was declaring war justified?',16,true);
+ write('Student alias: '+alias,12,true);write(complete(),12,true);y+=6;
+ for(const [label,answer] of exportRows()){if(y>264){doc.addPage();y=18}write(label,11,true);write(answer);y+=4}
+ write(references,9);doc.save('WWI-Day-3-'+alias+'.pdf');
+}
+function emergency(){
+ local();const w=window.open('','_blank');if(!w){alert('Allow pop-ups to use Emergency PDF.');return}
+ w.document.write('<!doctype html><meta charset="utf-8"><title>WWI Day 3 PDF</title><style>body{font:12pt/1.45 system-ui;margin:1.2cm}p{white-space:pre-wrap;overflow-wrap:anywhere}h2{font-size:12pt;break-after:avoid}</style><h1>WWI Day 3 · Was declaring war justified?</h1><strong>Student alias: '+esc(alias)+'<br>'+esc(complete())+'</strong>'+exportRows().map(([l,a])=>'<h2>'+esc(l)+'</h2><p>'+esc(a)+'</p>').join('')+'<p>'+esc(references)+'</p>');
+ w.document.close();w.focus();w.print();
+}
+for(const bar of document.querySelectorAll('.tools'))for(const [label,fn] of [['Save now',()=>{local();if(CLOUD_URL&&!blocked){clearTimeout(timer);push()}}],['Download Assignment PDF',assignmentPdf],['Emergency PDF',emergency]]){
+ const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=fn===assignmentPdf||fn===emergency?()=>checkQuizBeforePdf(fn,button):fn;bar.append(button);
+}
+</script></body></html>
