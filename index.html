@@ -29,7 +29,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <div class="savebar"><strong id="student"></strong><span id="grade"></span><progress id="progress" max="100" aria-label="Assignment completion"></progress>
 <div class="tools"></div><div class="save-status"><span id="localStatus" role="status"></span><span id="cloudStatus" role="status"></span></div></div>
 <nav class="lesson-tabs" aria-label="Lesson sections">
-<button type="button" data-section="opening">Thinking Is Fun!</button><button type="button" data-section="perspectives">Perspectives</button><button type="button" data-section="timeline">Timeline</button><button type="button" data-section="donow">Do Now</button><button type="button" data-section="debrief">Day 2 debrief</button><button type="button" data-section="debate">Senate debate</button><button type="button" data-section="telegram">Telegram</button><button type="button" data-section="decision">Final vote</button><button type="button" data-section="speech">Home front</button><button type="button" data-section="closing">Closing check</button>
+<button type="button" data-section="opening">Thinking Is Fun!</button><button type="button" data-section="perspectives">Perspectives</button><button type="button" data-section="timeline">Timeline</button><button type="button" data-section="debrief">Day 2 debrief</button><button type="button" data-section="donow">Do Now</button><button type="button" data-section="debate">Senate debate</button><button type="button" data-section="telegram">Telegram</button><button type="button" data-section="decision">Final vote</button><button type="button" data-section="speech">Home front</button><button type="button" data-section="closing">Closing check</button>
 </nav>
 
 <section id="opening" class="lesson-panel" hidden>
@@ -65,17 +65,6 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <li><strong>April 2–4, 1917</strong> Wilson asks Congress to declare war on Germany. Senators debate the decision. This is where we pick up.</li>
 </ol>
 <p><a href="https://history.state.gov/milestones/1914-1920/wwi">Source · U.S. Department of State, Office of the Historian</a></p>
-<button class="continue" type="button" data-next="donow">Continue →</button>
-</section>
-<section id="donow" class="lesson-panel" hidden>
-<h2>Do Now · One senator’s evidence</h2>
-<p>On April 4, 1917, Wisconsin Senator Robert M. La Follette told the Senate he had received about 15,000 letters and telegrams from 44 states. He described what he found when he sorted those messages.</p>
-<blockquote>“9 out of 10 are an unqualified endorsement of my course in opposing war with Germany on the issue presented.”</blockquote>
-<p><a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1917-pt1-v55/pdf/GPO-CRECB-1917-pt1-v55-13.pdf">Source · Congressional Record, April 4, 1917</a></p>
-<p><strong>Work independently for three minutes.</strong> Write one brief note under each heading.</p>
-<div class="columns"><article><h3>Know</h3><div data-writing="know"></div></article><article><h3>Infer</h3><div data-writing="infer"></div></article><article><h3>Doesn’t Show</h3><div data-writing="limit"></div></article></div>
-<button type="button" id="reveal-donow" aria-controls="practice-donow" aria-expanded="false">Reveal question</button>
-<div id="practice-donow" hidden></div>
 <button class="continue" type="button" data-next="debrief">Continue →</button>
 </section>
 <section id="debrief" class="lesson-panel" hidden>
@@ -93,7 +82,17 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <table class="trade-table"><caption>U.S. exports in millions of dollars</caption><thead><tr><th scope="col">Destination</th><th scope="col">1914</th><th scope="col">1915</th><th scope="col">1916</th></tr></thead><tbody><tr><th scope="row">Great Britain</th><td>594.3</td><td>911.8</td><td>1,526.7</td></tr><tr><th scope="row">Germany</th><td>344.8</td><td>28.9</td><td>0.3</td></tr></tbody></table>
 <details><summary>Reveal explanation</summary><p>The graph shows rising exports to Britain. Wilson’s speech and the telegram help explain the submarine dispute. To establish what mainly motivated Congress, we’d still need evidence from lawmakers. Only seven of 15 students chose that conclusion in the first class.</p></details>
 </article>
-<p class="callout">We’ve now read what one senator said. What can his words tell us about <em>his</em> position? What more would we need to judge Congress’s decision?</p>
+<p class="callout">Next, you’ll read what one senator said. What can his words tell us about <em>his</em> position? What more would we need to judge Congress’s decision?</p>
+<button class="continue" type="button" data-next="donow">Continue →</button>
+</section>
+<section id="donow" class="lesson-panel" hidden>
+<h2>Do Now · One senator’s evidence</h2>
+<p>On April 4, 1917, Wisconsin Senator Robert M. La Follette told the Senate he had received about 15,000 letters and telegrams from 44 states. He described what he found when he sorted those messages.</p>
+<blockquote>“9 out of 10 are an unqualified endorsement of my course in opposing war with Germany on the issue presented.”</blockquote>
+<p><a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1917-pt1-v55/pdf/GPO-CRECB-1917-pt1-v55-13.pdf">Source · Congressional Record, April 4, 1917</a></p>
+<p><strong>Work independently for three minutes.</strong> Write one brief note under each heading.</p>
+<div class="columns"><article><h3>Know</h3><div data-writing="know"></div></article><article><h3>Infer</h3><div data-writing="infer"></div></article><article><h3>Doesn’t Show</h3><div data-writing="limit"></div></article></div>
+<div id="practice-donow"></div>
 <button class="continue" type="button" data-next="debate">Continue →</button>
 </section>
 <section id="debate" class="lesson-panel" hidden>
@@ -406,15 +405,6 @@ function showSection(id, moveFocus){
  }
 }
 function hasWriting(id){return Boolean(String(state?.fields[id]||'').trim())}
-function setDonowVisible(){
- $('practice-donow').hidden=false;
- $('reveal-donow').hidden=true;
- $('reveal-donow').setAttribute('aria-expanded','true');
-}
-$('reveal-donow').onclick=()=>{
- setDonowVisible();
- $('group-wwi3_donow_1').querySelector('input').focus();
-};
 for(const tab of sectionTabs)tab.onclick=()=>showSection(tab.dataset.section,true);
 for(const button of document.querySelectorAll('[data-section-jump]'))button.onclick=()=>showSection(button.dataset.sectionJump,true);
 for(const button of document.querySelectorAll('[data-next]'))button.onclick=()=>showSection(button.dataset.next,true);
@@ -450,7 +440,6 @@ async function begin(){
  renderQuiz();
  document.querySelectorAll('textarea[data-field]').forEach(el=>{el.value=state.fields[el.dataset.field]||''});
  document.querySelectorAll('input[type=radio][data-field]').forEach(el=>{el.checked=state.fields[el.dataset.field]===el.value});
- if(state.fields.wwi3_donow_1_submitted)setDonowVisible();
  quizDisplay();complete();local();$('gate').hidden=true;$('work').hidden=false;
  showSection('opening',true);
  if(CLOUD_URL&&prior&&!blocked&&hash(state)!==meta.verified)schedule();
