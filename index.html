@@ -29,7 +29,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <div class="savebar"><strong id="student"></strong><span id="grade"></span><progress id="progress" max="100" aria-label="Assignment completion"></progress>
 <div class="tools"></div><div class="save-status"><span id="localStatus" role="status"></span><span id="cloudStatus" role="status"></span></div></div>
 <nav class="lesson-tabs" aria-label="Lesson sections">
-<button type="button" data-section="opening">Thinking Is Fun!</button><button type="button" data-section="perspectives" disabled>Perspectives</button><button type="button" data-section="timeline">Timeline</button><button type="button" data-section="donow">Do Now</button><button type="button" data-section="debrief">Day 2 debrief</button><button type="button" data-section="debate">Senate debate</button><button type="button" data-section="telegram">Telegram</button><button type="button" data-section="decision">Final vote</button><button type="button" data-section="speech">Home front</button><button type="button" data-section="closing">Closing check</button>
+<button type="button" data-section="opening">Thinking Is Fun!</button><button type="button" data-section="perspectives">Perspectives</button><button type="button" data-section="timeline">Timeline</button><button type="button" data-section="donow">Do Now</button><button type="button" data-section="debrief">Day 2 debrief</button><button type="button" data-section="debate">Senate debate</button><button type="button" data-section="telegram">Telegram</button><button type="button" data-section="decision">Final vote</button><button type="button" data-section="speech">Home front</button><button type="button" data-section="closing">Closing check</button>
 </nav>
 
 <section id="opening" class="lesson-panel" hidden>
@@ -37,7 +37,6 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <figure class="hero-image"><button type="button" class="image-button" data-image="assets/experience-machine.webp" data-caption="The Experience Machine, an illustration"><img src="assets/experience-machine.webp" alt="A person reaches toward a headset beside imagined scenes of friendship, writing, and mountain travel." width="1600" height="900"></button></figure>
 <p>A machine can give you a lifetime of experiences that feel completely real. Inside it, you could fall in love, write a great novel, or accomplish anything you want. Once you plug in, you stay for life. You’ll believe everything is really happening.</p>
 <div data-writing="experienceChoice"></div>
-<p id="opening-message" role="status"></p>
 <button class="continue" type="button" data-next="perspectives">Continue →</button>
 </section>
 <section id="perspectives" class="lesson-panel" hidden>
@@ -76,7 +75,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <p><strong>Work independently for three minutes.</strong> Write one brief note under each heading.</p>
 <div class="columns"><article><h3>Know</h3><div data-writing="know"></div></article><article><h3>Infer</h3><div data-writing="infer"></div></article><article><h3>Doesn’t Show</h3><div data-writing="limit"></div></article></div>
 <button type="button" id="reveal-donow" aria-controls="practice-donow" aria-expanded="false">Reveal question</button>
-<p id="donow-message" role="status"></p><div id="practice-donow" hidden></div>
+<div id="practice-donow" hidden></div>
 <button class="continue" type="button" data-next="debrief">Continue →</button>
 </section>
 <section id="debrief" class="lesson-panel" hidden>
@@ -392,8 +391,6 @@ async function push(){
 }
 const sectionTabs=Array.from(document.querySelectorAll('.lesson-tabs [data-section]'));
 function showSection(id, moveFocus){
- if(id==='perspectives'&&!hasWriting('experienceChoice'))return;
- if(id==='debrief'&&!state?.fields.wwi3_donow_1_submitted)id='donow';
  if(!sectionTabs.some(tab=>tab.dataset.section===id))return;
  for(const tab of sectionTabs){
   const active=tab.dataset.section===id;
@@ -409,49 +406,18 @@ function showSection(id, moveFocus){
  }
 }
 function hasWriting(id){return Boolean(String(state?.fields[id]||'').trim())}
-function syncReveals(){
- const hasChoice=hasWriting('experienceChoice');
- $('opening-message').textContent=hasChoice?'':$('opening-message').textContent;
- document.querySelector('[data-section="perspectives"]').disabled=!hasChoice;
- if(state.fields.wwi3_donow_1_submitted)setDonowVisible();
-}
 function setDonowVisible(){
  $('practice-donow').hidden=false;
  $('reveal-donow').hidden=true;
  $('reveal-donow').setAttribute('aria-expanded','true');
 }
 $('reveal-donow').onclick=()=>{
- if(!['know','infer','limit'].every(hasWriting)){
-  $('donow-message').textContent='Finish a brief note under all three headings before revealing the question.';
-  $('answer-'+['know','infer','limit'].find(id=>!hasWriting(id))).focus();
-  return;
- }
- $('donow-message').textContent='';
  setDonowVisible();
  $('group-wwi3_donow_1').querySelector('input').focus();
 };
 for(const tab of sectionTabs)tab.onclick=()=>showSection(tab.dataset.section,true);
 for(const button of document.querySelectorAll('[data-section-jump]'))button.onclick=()=>showSection(button.dataset.sectionJump,true);
-for(const button of document.querySelectorAll('[data-next]'))button.onclick=()=>{
- const section=button.closest('.lesson-panel');
- if(section.id==='opening'&&!hasWriting('experienceChoice')){
-  $('opening-message').textContent='Write your choice and one reason before continuing.';
-  $('answer-experienceChoice').focus();
-  return;
- }
- if(section.id==='donow'&&!state.fields.wwi3_donow_1_submitted){
-  $('donow-message').textContent='Reveal and submit the Do Now question before continuing to the debrief.';
-  ($( 'practice-donow').hidden?$('reveal-donow'):$('group-wwi3_donow_1').querySelector('input')).focus();
-  return;
- }
- showSection(button.dataset.next,true);
-};
-$('vote-reveal').querySelector('summary').onclick=e=>{
- if(hasWriting('finalJudgment')||$('vote-reveal').open)return;
- e.preventDefault();
- $('answer-finalJudgment').focus();
- $('answer-finalJudgment').placeholder='Write your final judgment before opening the vote result.';
-};
+for(const button of document.querySelectorAll('[data-next]'))button.onclick=()=>showSection(button.dataset.next,true);
 const viewer=$('image-viewer');
 let imageOpener;
 for(const button of document.querySelectorAll('[data-image]'))button.onclick=()=>{
@@ -484,7 +450,7 @@ async function begin(){
  renderQuiz();
  document.querySelectorAll('textarea[data-field]').forEach(el=>{el.value=state.fields[el.dataset.field]||''});
  document.querySelectorAll('input[type=radio][data-field]').forEach(el=>{el.checked=state.fields[el.dataset.field]===el.value});
- syncReveals();
+ if(state.fields.wwi3_donow_1_submitted)setDonowVisible();
  quizDisplay();complete();local();$('gate').hidden=true;$('work').hidden=false;
  showSection('opening',true);
  if(CLOUD_URL&&prior&&!blocked&&hash(state)!==meta.verified)schedule();
@@ -496,7 +462,6 @@ document.addEventListener('input',e=>{
  const id=e.target.dataset.field;
  if(!id||!state||state.fields[id+'_submitted']||(state.fields.quizSubmitted&&closing.some(q=>q.id===id)))return;
  state.fields[id]=e.target.value;
- if(id==='experienceChoice')syncReveals();
  persist();
 });
 window.addEventListener('online',()=>{if(state&&CLOUD_URL)schedule(0)});
