@@ -13,6 +13,12 @@ figure{margin:.5rem 0 1rem}.hero-image{max-width:50rem}.image-button{border:0;pa
 summary{font-weight:700;color:#1d5555}details{background:var(--wash);border:1px solid var(--line);padding:.6rem .8rem;border-radius:.4rem;margin:.7rem 0}.trade-table{border-collapse:collapse;margin:.75rem 0;font-size:.92rem}.trade-table :is(th,td){padding:.25rem .45rem;text-align:left;border-bottom:1px solid var(--line)}#trade-chart{max-width:35rem}#trade-chart svg{display:block;width:100%;font:15px system-ui}.trade-key{display:flex;flex-wrap:wrap;gap:1rem}
 fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;margin:.7rem 0}fieldset legend{padding:0 .3rem;font-weight:650}fieldset label{font-weight:400;padding:.3rem .2rem}input[type=radio]{accent-color:var(--brand)}.feedback{padding:.5rem .7rem;background:var(--wash)}.term{border-bottom:1px dotted currentColor;cursor:help}#definition-tip{position:fixed;z-index:20;font-size:.92rem;max-width:min(19rem,calc(100vw - 16px));background:#163837;color:white;padding:.45rem .6rem;border:1px solid #e2d8a7;border-radius:.35rem;pointer-events:none}dialog{max-width:min(95vw,65rem);max-height:94vh;border:1px solid var(--line);border-radius:.6rem;color:var(--ink)}dialog::backdrop{background:#102c2bd9}#large-image{max-width:100%;max-height:72vh;object-fit:contain}
 @media(max-width:720px){.columns,.columns.two,.savebar{grid-template-columns:1fr}.portrait{width:min(39%,12rem)}.lesson-panel{padding:.95rem}}
+.vote-options{display:flex;flex-wrap:wrap;gap:.5rem}
+.vote-options label{display:flex;align-items:center;gap:.45rem;background:white;border:1px solid #6d8b85;border-radius:.45rem;cursor:pointer;padding:.5rem .7rem}
+.vote-options label:hover{background:var(--wash)}
+.vote-options label:has(:checked){background:var(--brand);color:white;border-color:var(--brand)}
+.vote-options label:has(:focus-visible){outline:3px solid #a7581d;outline-offset:3px}
+#answer-provisionalVote{min-height:3.2rem;max-width:40rem}
 </style>
 <script defer src="assets/jspdf.umd.min.js"></script>
 </head>
@@ -104,15 +110,23 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <p><a href="https://www.archives.gov/milestone-documents/address-to-congress-declaration-of-war-against-germany">Source · Wilson’s address to Congress</a></p>
 <div id="practice-wilson"></div></article>
 <article id="source-mccumber"><h3>McCumber · Give Germany a final chance</h3>
-<p><strong>Source excerpt, April 4.</strong> McCumber said Germany could “avoid war with us” by immediately ending attacks on American vessels and citizens.</p>
-<p><strong>In context.</strong> Senator Porter McCumber proposed warning Germany that another attack on American ships or citizens would bring war. He thought the United States could continue preparing during the delay.</p>
+<p><strong>Source excerpt · April 4, 1917</strong></p>
+<blockquote>“[W]e will be continuing our preparation and will lose no point of vantage by a few days’ delay in declaring or initiating war.”</blockquote>
+<p><strong>More of McCumber’s argument, in modern language.</strong> Senator Porter McCumber wanted the U.S. to remain neutral if it could still protect its rights and citizens. He proposed telling Germany that another unlawful attack on American vessels or citizens would bring war. If Germany stopped its attacks immediately, it could still prevent war. McCumber argued that the U.S. could keep preparing while it gave Germany a few days to respond.</p>
+<p><strong>Consider.</strong> What did McCumber think the U.S. might gain by waiting a few days? What risk would it still face?</p>
 <p><a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1917-pt1-v55/pdf/GPO-CRECB-1917-pt1-v55-13.pdf#page=25">Source · Congressional Record, April 4, 1917</a></p>
 <div id="practice-mccumber"></div></article>
 <article id="source-lafollette"><h3>La Follette · Who would pay?</h3>
-<p><strong>Source excerpt, April 4.</strong> La Follette said, “The poor, sir, who are the ones called upon to rot in the trenches, have no organized power”.</p>
-<p><strong>In context.</strong> La Follette argued that people with little political influence would do much of the fighting. He also warned that rising prices for basic goods would hit families already struggling to get by.</p>
+<p><strong>Source excerpt · April 4, 1917</strong></p>
+<blockquote>“The poor, sir, who are the ones called upon to rot in the trenches, have no organized power, have no press to voice their will”.</blockquote>
+<p><strong>More of La Follette’s argument, in modern language.</strong> La Follette said the people likely to do much of the fighting had little influence over the decision. He argued that poor Americans had no newspapers to make their views heard in the debate. He predicted that war would push up prices for everyday goods and raise taxes. He also argued that wealthy investors would earn interest on money lent to pay for war. He expected working people to speak out once those costs became clear.</p>
+<p><strong>Consider.</strong> According to La Follette, who would do the fighting, who might benefit financially, and whose voice carried the least weight in the decision?</p>
 <p><a href="https://history.hanover.edu/courses/excerpts/336lafollette.html">Source · La Follette’s Senate speech</a></p></article>
 <h3>Cast a provisional vote</h3><p>Take turns making the best case for each choice. Then record your own vote and one reason.</p>
+<fieldset>
+<legend>How would you vote right now?</legend>
+<div class="vote-options" id="provisional-choices"></div>
+</fieldset>
 <div data-writing="provisionalVote"></div>
 <button class="continue" type="button" data-next="telegram">Continue →</button>
 </section>
@@ -135,8 +149,12 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <p>German troops invaded neutral Belgium in 1914. While Britain was fighting Germany, the British government appointed a committee led by James Bryce to investigate reports of attacks on civilians. Its findings were published in 1915, including in an edition issued in New York.</p>
 <p><strong>Source excerpt · Bryce Report, May 1915</strong></p>
 <blockquote>The committee concluded that there were “in many parts of Belgium deliberate and systematically organized massacres of the civil population”.</blockquote>
-<p><strong>Evidence check.</strong> Later historians used military records, diaries, and witness accounts from several countries to document German troops killing civilians. The 1915 report lets us examine what a British wartime committee told readers before the U.S. entered. What further evidence would show how American readers or senators responded?</p>
-<p><a href="https://www.loc.gov/item/a15002686/">Read the Bryce Report · Library of Congress</a> · <a href="https://yalebooks.yale.edu/book/9780300107913/german-atrocities-1914/">Later research · John Horne and Alan Kramer</a></p>
+<p><a href="https://www.loc.gov/item/a15002686/">Read the Bryce Report · Library of Congress</a></p>
+<h3>Corroborate the report</h3>
+<p><strong>Source B · Later research by John Horne and Alan Kramer (summary).</strong> The historians compared military reports, diaries, witness accounts, and other records from several countries. They found that German troops killed thousands of civilians in Belgium and France in 1914. They also found that German troops sometimes wrongly believed civilians were fighting them.</p>
+<p><a href="https://yalebooks.yale.edu/book/9780300107913/german-atrocities-1914/">Read about the later research · Yale University Press</a></p>
+<p>Compare the later research with the 1915 report. In two or three sentences, identify one claim the sources support together and name another source you could use to check whether the report affected an American senator’s vote.</p>
+<div data-writing="belgiumCorroboration"></div>
 </article>
 <h3>After the vote · Two appeals to the American public</h3>
 <div class="columns two">
@@ -213,7 +231,7 @@ const terms={
  'abridging':'Reducing or limiting.', 'press':'People and organizations that publish news.', 'first amendment':'The part of the U.S. Constitution that protects freedoms including speech and the press.',
  'roll-call vote':'A record of how individual lawmakers voted.', 'resolution':'A formal proposal on which lawmakers vote.',
  'credible':'Believable and worth taking seriously.', 'judgment':'A decision reached after weighing the evidence.',
- 'implication':'What an idea or action may mean or lead to.', 'propaganda':'Messages designed to influence what people believe or do.', 'civilians':'People who are not part of the armed forces.', 'massacres':'Killings of many people, often people who cannot defend themselves.', 'enlist':'Join the armed forces.', 'recruiting':'Encouraging people to sign up for military service.', 'appeal':'Try to gain support by reaching someone’s feelings or beliefs.', 'proposed':'Suggested a plan.', 'proposal':'A suggested plan.',
+ 'implication':'What an idea or action may mean or lead to.', 'propaganda':'Messages designed to influence what people believe or do.', 'civilians':'People who are not part of the armed forces.', 'massacres':'Killings of many people, often people who cannot defend themselves.', 'enlist':'Join the armed forces.', 'recruiting':'Encouraging people to sign up for military service.', 'appeal':'Try to gain support by reaching someone’s feelings or beliefs.', 'corroborate':'Check whether another source supports the same claim.', 'point of vantage':'An advantage.', 'initiating':'Starting.', 'organized power':'Influence people gain by working together.', 'voice their will':'Make their views heard.', 'finance':'Provide money to pay for something.', 'investors':'People or groups that put in money expecting to earn more.', 'proposed':'Suggested a plan.', 'proposal':'A suggested plan.',
  'paraphrased':'Restated in different words while keeping the main meaning.', 'endeavor':'Try hard.', 'evidence':'Details from a source that help support or test a claim.'
 };
 const re=new RegExp('\\b('+Object.keys(terms).sort((a,b)=>b.length-a.length).join('|')+')\\b','gi');
@@ -285,7 +303,8 @@ const writings={
  know:['What can you know from La Follette’s words?','La Follette reports ___.','The words “___” directly show that La Follette said ___.'],
  infer:['What can you infer from this excerpt?','I infer ___ because the excerpt says ___.','His choice to mention ___ suggests he wanted senators to think ___.'],
  limit:['What does this excerpt leave open?','This excerpt leaves open whether ___.','To check whether ___, I would need to see ___.'],
- provisionalVote:['What is your provisional vote? Give one reason.','I would vote to ___ because ___.','Given the risk of ___, my first vote would be to ___ because ___.'],
+ provisionalVote:['Explain your vote in one sentence.','I chose ___ because ___.','The detail that mattered most was ___ because ___.'],
+ belgiumCorroboration:['What claim do both sources support, and what would help you check the report’s influence on a senator?','Both sources say ___. To see if the report influenced a senator, I’d look for ___.','The Bryce Report says ___, and Horne and Kramer support that claim by ___. To check how the report affected a vote, I’d look for ___ because ___.'],
  finalJudgment:['How would you vote? Defend your judgment with two sources and respond to the other side.','I would vote to ___. In ___, we learn ___. In ___, we learn ___. A reason for the other choice is ___. I would still vote this way because ___.','I give the greatest weight to ___ because ___. The detail from ___ shows ___, while ___ adds ___. Even though a senator could argue ___, I would vote ___ because ___.']
 };
 const quiz=[
@@ -307,10 +326,13 @@ const quiz=[
  options:{A:'Should Congress or the president decide when to enter war?',B:'How much freedom should people have to criticize a war during it?',C:'How much should families pay to support the war effort?',D:'Should senators follow voters’ views when deciding whether to enter war?'},feedback:'The First Amendment protects freedom of speech. La Follette raises the question of how that freedom applies during wartime.'}
 ];
 const practice=quiz.slice(0,4), closing=quiz.slice(4);
-const fields=[...Object.keys(writings),...quiz.map(q=>q.id)];
+const voteChoices={declare:'Declare war now',wait:'Do not declare war yet'};
+const fields=['provisionalChoice',...Object.keys(writings),...quiz.map(q=>q.id)];
+$('provisional-choices').innerHTML=Object.entries(voteChoices).map(([value,label])=>
+ '<label><input type="radio" name="provisionalChoice" data-field="provisionalChoice" value="'+value+'"> '+gloss(label)+'</label>').join('');
 function response(id){
  const [prompt,first,second]=writings[id];
- return '<label for="answer-'+id+'">'+gloss(prompt)+'</label><textarea id="answer-'+id+'" maxlength="2400" data-field="'+id+'" aria-describedby="frames-'+id+'" rows="3"></textarea>'+
+ return '<label for="answer-'+id+'">'+gloss(prompt)+'</label><textarea id="answer-'+id+'" maxlength="2400" data-field="'+id+'" aria-describedby="frames-'+id+'" rows="'+(id==='provisionalVote'?2:3)+'"></textarea>'+
  '<p class="frames" id="frames-'+id+'">'+esc(first)+'<br>'+esc(second)+'</p>';
 }
 for(const mount of document.querySelectorAll('[data-writing]'))mount.innerHTML=response(mount.dataset.writing);
@@ -345,8 +367,9 @@ function renderQuiz(){
 }
 let alias='',state=null,meta=null,ready=false,blocked=false,busy=false,timer;
 function complete(){
- const n=fields.filter(id=>Object.hasOwn(writings,id)
-  ? hasWriting(id) : Boolean(state.fields[id+'_submitted'])).length,p=Math.round(100*n/fields.length);
+ const n=fields.filter(id=>id==='provisionalChoice'
+  ? Object.hasOwn(voteChoices,state.fields[id])
+  : Object.hasOwn(writings,id) ? hasWriting(id) : Boolean(state.fields[id+'_submitted'])).length,p=Math.round(100*n/fields.length);
  $('progress').value=p;return $('grade').textContent='Completion grade: '+p+'% ('+n+' of '+fields.length+' required responses completed)';
 }
 function quizDisplay(){
@@ -485,7 +508,11 @@ document.addEventListener('input',e=>{
 window.addEventListener('online',()=>{if(state&&CLOUD_URL)schedule(0)});
 const references='Sources: U.S. Department of State, U.S. Entry into World War I; Congressional Record, April 4, 1917 (McCumber and La Follette); National Archives (Wilson address, Zimmermann Telegram, and the Bill of Rights); U.S. Senate, La Follette, Free Speech in Wartime; Day 2 U.S. export data (New York State Regents); Robert Nozick, Anarchy, State, and Utopia (1974); portrait from The Libertarian Review (December 1977, public domain); Experience Machine illustration generated for this lesson; ElliQ website promotional screenshot; 1915 Bryce Report and posters by James Montgomery Flagg and Harry R. Hopps (Library of Congress); Horne and Kramer, German Atrocities, 1914 (Yale University Press).';
 function exportRows(){
- const rows=Object.entries(writings).map(([id,[prompt]])=>[prompt,state.fields[id]||'(blank)']);
+ const rows=[];
+ for(const [id,[prompt]] of Object.entries(writings)){
+  if(id==='provisionalVote')rows.push(['Provisional vote',voteChoices[state.fields.provisionalChoice]||'(blank)']);
+  rows.push([prompt,state.fields[id]||'(blank)']);
+ }
  for(const [index,q] of quiz.entries()){
   const response=q.options[state.fields[q.id]];
   rows.push([(index+1)+'. '+q.prompt,response?(state.fields[q.id+'_submitted']?'':'Selected, not submitted: ')+response:'(blank)']);
