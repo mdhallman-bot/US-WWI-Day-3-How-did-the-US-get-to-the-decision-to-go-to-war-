@@ -21,7 +21,9 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 #answer-provisionalVote{min-height:3.2rem;max-width:40rem}
 </style>
 <script defer src="assets/jspdf.umd.min.js"></script>
-</head>
+<style id="historical-skills-style">
+.skill-connection{background:#fffefa;border:1px solid #cbd7d4;border-left:5px solid #21564e;border-radius:.5rem;padding:.85rem 1rem;margin:1rem 0}.skill-connection h2{font:700 1.15rem/1.3 system-ui,sans-serif;margin:0 0 .35rem}.skill-connection p{margin:.3rem 0}.skill-connection dl{margin:.6rem 0 0}.skill-connection dt{font-weight:700;margin-top:.45rem}.skill-connection dd{margin:0 0 .4rem}.skill-focus{padding:.55rem .8rem;margin:.7rem 0 1rem;background:#edf3ef;border-left:4px solid #21564e;border-radius:.25rem}.skill-focus p{font-size:.93rem;margin:.2rem 0}.skill-badges{display:flex;flex-wrap:wrap;gap:.3rem .4rem;align-items:center}.skill-badge{display:inline-block;border:1px solid #9eb8b1;border-radius:.3rem;background:#fff;color:#173a3b;padding:.1rem .4rem;font-size:.84rem;font-weight:650;line-height:1.5}.skill-task{font-size:.85rem;font-weight:650;color:#21564e;margin:.75rem 0 .25rem}.skill-question{margin:.7rem 0 .15rem}.skill-task+.frames{margin-top:.25rem}
+</style></head>
 <body>
 <header class="mast"><p>U.S. History · World War I · Day 3</p><h1>Was declaring war justified?</h1></header>
 <main>
@@ -34,19 +36,19 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <div id="work" hidden>
 <div class="savebar"><strong id="student"></strong><span id="grade"></span><progress id="progress" max="100" aria-label="Assignment completion"></progress>
 <div class="tools"></div><div class="save-status"><span id="localStatus" role="status"></span><span id="cloudStatus" role="status"></span></div></div>
-<nav class="lesson-tabs" aria-label="Lesson sections">
+<aside class="skill-connection" aria-label="Connect practice to your assessment reports"><h2>Your assessment skills in action</h2><p>Before you begin, look at your tracking sheets from the last three tests. Choose one skill you want to strengthen and watch for its name as you work.</p><p>A test result is a starting point. These activities give you specific ways to practice and show progress; use evidence from several tasks to judge your growth.</p><details><summary>What do these skill names mean?</summary><dl><dt>Historical knowledge</dt><dd>Use accurate facts, chronology, and context to understand an event.</dd><dt>Inference and interpretation</dt><dd>Explain a source’s meaning or infer an idea supported by its details.</dd><dt>Evidence selection</dt><dd>Choose the specific detail that best supports the claim being made.</dd><dt>Causation and perspective</dt><dd>Explain causes and consequences, or how people’s situations and priorities shaped their views.</dd><dt>Corroboration and limits</dt><dd>Compare what sources support together and identify what they cannot establish.</dd></dl><p>Know / Infer / Don’t know is a routine for practicing these skills. Political cartoon analysis is an application of inference and interpretation.</p></details></aside><nav class="lesson-tabs" aria-label="Lesson sections">
 <button type="button" data-section="opening">Thinking Is Fun!</button><button type="button" data-section="perspectives">Perspectives</button><button type="button" data-section="timeline">Timeline</button><button type="button" data-section="debrief">Day 2 debrief</button><button type="button" data-section="donow">Do Now</button><button type="button" data-section="debate">Senate debate</button><button type="button" data-section="telegram">Telegram</button><button type="button" data-section="propaganda">Propaganda</button><button type="button" data-section="decision">Final vote</button><button type="button" data-section="speech">Home front</button><button type="button" data-section="closing">Closing check</button>
 </nav>
 
 <section id="opening" class="lesson-panel" hidden>
-<h2>Thinking Is Fun! · The Experience Machine</h2>
+<h2>Thinking Is Fun! · The Experience Machine</h2><div class="skill-focus"><div class="skill-badges"><strong>Skills in action</strong><span class="skill-badge">Causation and perspective</span></div><p>Reasoning warm-up: notice how values influence a decision before we examine historical choices.</p></div>
 <figure class="hero-image"><button type="button" class="image-button" data-image="assets/experience-machine.webp" data-caption="The Experience Machine, an illustration"><img src="assets/experience-machine.webp" alt="A person reaches toward a headset beside imagined scenes of friendship, writing, and mountain travel." width="1600" height="900"></button></figure>
 <p>A machine can give you a lifetime of experiences that feel completely real. Inside it, you could fall in love, write a great novel, or accomplish anything you want. Once you plug in, you stay for life. You’ll believe everything is really happening.</p>
 <div data-writing="experienceChoice"></div>
 <button class="continue" type="button" data-next="perspectives">Continue →</button>
 </section>
 <section id="perspectives" class="lesson-panel" hidden>
-<h2>Reveal Perspectives</h2>
+<h2>Reveal Perspectives</h2><div class="skill-focus"><div class="skill-badges"><strong>Skills in action</strong><span class="skill-badge">Causation and perspective</span></div><p>Compare the priorities behind two positions; explain why reasonable people can choose differently.</p></div>
 <figure class="portrait"><button type="button" class="image-button" data-image="assets/robert-nozick.webp" data-caption="Robert Nozick, The Libertarian Review, December 1977"><img src="assets/robert-nozick.webp" alt="Black-and-white portrait of philosopher Robert Nozick." width="720" height="900"></button><figcaption>Robert Nozick · <a href="https://commons.wikimedia.org/wiki/File:Robert_Nozick_1977_Libertarian_Review_cover_(4x5_cropped).jpg">The Libertarian Review, 1977</a> · Public domain</figcaption></figure>
 <p>Philosopher Robert Nozick introduced the Experience Machine in his 1974 book <a href="https://spot.colorado.edu/~heathwoo/readings/nozick.pdf">Anarchy, State, and Utopia</a>. He used it to test hedonism, the view that how well your life goes for you depends entirely on the pleasure and suffering you experience.</p>
 <h3>The experience itself matters</h3><p>If the joy, love, and satisfaction feel real every day, those experiences could be enough to make it a good life. Think about an AI companion. If a conversation helps someone feel less alone, that comfort can matter to them.</p>
@@ -62,7 +64,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <button class="continue" type="button" data-next="timeline">Continue →</button>
 </section>
 <section id="timeline" class="lesson-panel" hidden>
-<h2>From neutrality to the Senate debate</h2>
+<h2>From neutrality to the Senate debate</h2><div class="skill-focus"><div class="skill-badges"><strong>Skills in action</strong><span class="skill-badge">Historical knowledge</span><span class="skill-badge">Causation and perspective</span></div><p>Use the sequence of events to explain how the choices facing the United States changed.</p></div>
 <ol class="timeline">
 <li><strong>1914</strong> War begins in Europe. The United States stays neutral.</li>
 <li><strong>May 1915</strong> A German submarine sinks the British passenger ship <em>Lusitania</em>. Americans are among those killed. The United States stays out of the war.</li>
@@ -74,7 +76,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <button class="continue" type="button" data-next="debrief">Continue →</button>
 </section>
 <section id="debrief" class="lesson-panel" hidden>
-<h2>Day 2 debrief</h2>
+<h2>Day 2 debrief</h2><div class="skill-focus"><div class="skill-badges"><strong>Skills in action</strong><span class="skill-badge">Corroboration and limits</span></div><p>Separate what several sources support from a claim that still needs more evidence.</p></div>
 <article>
 <h3>What question is still open?</h3>
 <p>Wilson describes ships being sunk. Zimmermann expects submarine warfare to force Britain to make peace. Which question remains open after reading both sources?</p>
@@ -92,7 +94,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <button class="continue" type="button" data-next="donow">Continue →</button>
 </section>
 <section id="donow" class="lesson-panel" hidden>
-<h2>Do Now · One senator’s evidence</h2>
+<h2>Do Now · One senator’s evidence</h2><div class="skill-focus"><div class="skill-badges"><strong>Skills in action</strong><span class="skill-badge">Inference and interpretation</span><span class="skill-badge">Corroboration and limits</span></div><p>Distinguish a direct statement, a supported inference, and a question the excerpt leaves open.</p></div>
 <p>On April 4, 1917, Wisconsin Senator Robert M. La Follette told the Senate he had received about 15,000 letters and telegrams from 44 states. He described what he found when he sorted those messages.</p>
 <blockquote>“9 out of 10 are an unqualified endorsement of my course in opposing war with Germany on the issue presented.”</blockquote>
 <p><a href="https://www.govinfo.gov/content/pkg/GPO-CRECB-1917-pt1-v55/pdf/GPO-CRECB-1917-pt1-v55-13.pdf">Source · Congressional Record, April 4, 1917</a></p>
@@ -102,7 +104,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <button class="continue" type="button" data-next="debate">Continue →</button>
 </section>
 <section id="debate" class="lesson-panel" hidden>
-<h2>The Senate decision · April 4, 1917</h2>
+<h2>The Senate decision · April 4, 1917</h2><div class="skill-focus"><div class="skill-badges"><strong>Skills in action</strong><span class="skill-badge">Causation and perspective</span><span class="skill-badge">Evidence selection</span></div><p>Compare what each speaker values and select details that explain the choices and trade-offs.</p></div>
 <p class="callout"><strong>Would you declare war on Germany now or give Germany a final chance to stop attacking American ships?</strong> With a partner, identify one detail from each speaker and ask who faces the greatest risk under each choice.</p>
 <article id="source-wilson"><h3>Wilson · Declare war now</h3>
 <p><strong>Source excerpt, April 2.</strong> Wilson said Germany intended to use submarines to “sink every vessel that sought to approach either the ports of Great Britain and Ireland or the western coasts of Europe”.</p>
@@ -132,7 +134,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <button class="continue" type="button" data-next="telegram">Continue →</button>
 </section>
 <section id="telegram" class="lesson-panel" hidden>
-<h2>Reopen the decision · The Zimmermann Telegram</h2>
+<h2>Reopen the decision · The Zimmermann Telegram</h2><div class="skill-focus"><div class="skill-badges"><strong>Skills in action</strong><span class="skill-badge">Corroboration and limits</span></div><p>Distinguish a proposal from evidence about how other people responded to it.</p></div>
 <p>This message was already public by April 4. Reread it now and decide how much weight it deserves in your vote.</p>
 <article><h3>Arthur Zimmermann to Germany’s minister in Mexico, January 1917</h3>
 <blockquote>“We intend to begin on the first of February unrestricted submarine warfare.” Germany still hoped the United States would remain neutral.</blockquote>
@@ -143,7 +145,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <button class="continue" type="button" data-next="propaganda">Continue →</button>
 </section>
 <section id="propaganda" class="lesson-panel" hidden>
-<h2>Propaganda · Before and after the vote</h2>
+<h2>Propaganda · Before and after the vote</h2><div class="skill-focus"><div class="skill-badges"><strong>Skills in action</strong><span class="skill-badge">Inference and interpretation</span><span class="skill-badge">Corroboration and limits</span></div><p>Interpret messages and compare independent sources; check whether timing supports a causal claim.</p></div>
 <p>Propaganda is a message designed to influence what people believe or do. Read the report and compare the posters. Pay attention to when each source reached its audience and what it can tell us.</p>
 <article>
 <h3>Before the vote · A British report on violence in Belgium</h3>
@@ -176,7 +178,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <button class="continue" type="button" data-next="decision">Continue →</button>
 </section>
 <section id="decision" class="lesson-panel" hidden>
-<h2>Cast your final vote</h2>
+<h2>Cast your final vote</h2><div class="skill-focus"><div class="skill-badges"><strong>Skills in action</strong><span class="skill-badge">Evidence selection</span><span class="skill-badge">Causation and perspective</span></div><p>Build a judgment from two sources and weigh a credible argument for the other choice.</p></div>
 <p>It’s April 4, 1917. Make your decision using the information available then. Use one specific detail from each of two sources. Address one credible argument for the other choice and explain why you would still cast your vote.</p>
 <p><button type="button" data-section-jump="debate">Revisit the three speakers</button> <button type="button" data-section-jump="telegram">Revisit the telegram</button> <button type="button" data-section-jump="propaganda">Revisit the Belgium report</button></p>
 <div data-writing="finalJudgment"></div>
@@ -188,7 +190,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <button class="continue" type="button" data-next="speech">Continue →</button>
 </section>
 <section id="speech" class="lesson-panel" hidden>
-<h2>The home front · Speaking against a war</h2>
+<h2>The home front · Speaking against a war</h2><div class="skill-focus"><div class="skill-badges"><strong>Skills in action</strong><span class="skill-badge">Inference and interpretation</span><span class="skill-badge">Evidence selection</span></div><p>Connect a constitutional principle to a historical argument and identify words that support your reading.</p></div>
 <p>In October 1917, six months after the vote, La Follette defended the right to criticize the government during wartime.</p>
 <div class="columns two">
 <article><h3>First Amendment · excerpt</h3><blockquote>“Congress shall make no law … abridging the freedom of speech, or of the press”.</blockquote><p><a href="https://www.archives.gov/founding-docs/bill-of-rights-transcript">Source · National Archives</a></p></article>
@@ -198,7 +200,7 @@ fieldset{border:1px solid var(--line);padding:.7rem 1rem;border-radius:.45rem;ma
 <button class="continue" type="button" data-next="closing">Continue →</button>
 </section>
 <section id="closing" class="lesson-panel" hidden>
-<h2>Closing check · Four questions</h2>
+<h2>Closing check · Four questions</h2><div class="skill-focus"><div class="skill-badges"><strong>Skills in action</strong><span class="skill-badge">Causation and perspective</span><span class="skill-badge">Evidence selection</span><span class="skill-badge">Corroboration and limits</span><span class="skill-badge">Inference and interpretation</span></div><p>Apply the same skills independently. Each question names its assessment skill.</p></div>
 <p>Submit each answer once. Your score and explanations appear after you submit all four.</p>
 <div id="quiz"></div><p id="quiz-status" role="status"></p><div id="quiz-feedback"></div><div class="tools"></div>
 </section>
@@ -332,9 +334,15 @@ const voteChoices={declare:'Declare war now',wait:'Do not declare war yet'};
 const fields=['provisionalChoice',...Object.keys(writings),...quiz.map(q=>q.id)];
 $('provisional-choices').innerHTML=Object.entries(voteChoices).map(([value,label])=>
  '<label><input type="radio" name="provisionalChoice" data-field="provisionalChoice" value="'+value+'"> '+gloss(label)+'</label>').join('');
+
+const writingSkillLabels={"experienceChoice":["Causation and perspective"],"know":["Evidence selection"],"infer":["Inference and interpretation"],"limit":["Corroboration and limits"],"provisionalVote":["Causation and perspective","Evidence selection"],"belgiumCorroboration":["Corroboration and limits"],"finalJudgment":["Evidence selection","Causation and perspective"]};
+function visibleSkillName(skill){return skill==='Political cartoon analysis'?'Inference and interpretation · Political cartoon analysis':skill;}
+function writingSkillNote(id){const labels=writingSkillLabels[id];return labels?'<p class="skill-task">Skill practice: '+labels.map(visibleSkillName).map(esc).join(' · ')+'</p>':'';}
+function questionSkillNote(q){return '<p class="skill-task skill-question">Assessment skill: '+esc(visibleSkillName(q.skill))+'</p>';}
+
 function response(id){
  const [prompt,first,second]=writings[id];
- return '<label for="answer-'+id+'">'+gloss(prompt)+'</label><textarea id="answer-'+id+'" maxlength="2400" data-field="'+id+'" aria-describedby="frames-'+id+'" rows="'+(id==='provisionalVote'?2:3)+'"></textarea>'+
+ return writingSkillNote(id)+'<label for="answer-'+id+'">'+gloss(prompt)+'</label><textarea id="answer-'+id+'" maxlength="2400" data-field="'+id+'" aria-describedby="frames-'+id+'" rows="'+(id==='provisionalVote'?2:3)+'"></textarea>'+
  '<p class="frames" id="frames-'+id+'">'+esc(first)+'<br>'+esc(second)+'</p>';
 }
 for(const mount of document.querySelectorAll('[data-writing]'))mount.innerHTML=response(mount.dataset.writing);
@@ -350,7 +358,7 @@ function orderedOptions(q){
 }
 function renderItem(q){
  const options=orderedOptions(q).map(k=>'<label><input type="radio" name="'+q.id+'" data-field="'+q.id+'" value="'+k+'"> '+gloss(q.options[k])+'</label>').join('');
- return '<fieldset id="group-'+q.id+'"><legend>'+gloss(q.prompt)+'</legend>'+options+'</fieldset>'+
+ return questionSkillNote(q)+'<fieldset id="group-'+q.id+'"><legend>'+gloss(q.prompt)+'</legend>'+options+'</fieldset>'+
  '<button type="button" id="submit-'+q.id+'">Submit Answer</button><p id="feedback-'+q.id+'" role="status"></p>';
 }
 function renderQuiz(){
